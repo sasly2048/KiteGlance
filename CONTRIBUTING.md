@@ -6,7 +6,7 @@ Thank you for your interest in contributing! This document provides guidelines a
 
 ### Prerequisites
 
-- **.NET 8 SDK** (latest patch version)
+- **.NET 10 SDK** (latest patch version)
 - **Windows 11** (22H2 or newer recommended)
 - **Visual Studio 2022** or **VS Code** with C# extension
 - **Git**

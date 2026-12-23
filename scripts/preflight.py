@@ -144,6 +144,8 @@ def main() -> int:
     #    long after this script has said everything is fine.
     if os.path.exists(mw_path):
         mw = io.open(mw_path, encoding='utf-8').read()
+        # Drop comments first: prose like "Closing (Hide, not exit)" is not a call.
+        mw = re.sub(r'(?<!:)//.*', '', mw)
         defined = set(re.findall(
             r'(?:private|public|protected|internal)\s+(?:static\s+)?(?:async\s+)?'
             r'[\w<>?\[\], ]+\s+(\w+)\s*\(', mw))

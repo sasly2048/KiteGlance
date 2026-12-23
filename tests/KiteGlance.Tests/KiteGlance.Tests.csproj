@@ -2,12 +2,12 @@
 
   <PropertyGroup>
     <!--
-      Plain net8.0, NOT net8.0-windows: these tests cover pure P&L arithmetic
+      Plain net10.0, NOT net10.0-windows: these tests cover pure P&L arithmetic
       and carry no WPF dependency, so they run on the Linux CI runner too.
       The production project multi-targets the Holding type's logic with no
       UI coupling, which is what makes it testable here.
     -->
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
@@ -26,14 +26,14 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <!-- Required for ProtectedData (DPAPI) used in CredentialVault -->
-    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.11" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.12" />
   </ItemGroup>
 
   <ItemGroup>
     <!--
       We link the relevant source files rather than referencing the
-      WPF project (which targets net8.0-windows and would drag WPF
-      onto a plain-net8.0 test assembly). The classes inside these
+      WPF project (which targets net10.0-windows and would drag WPF
+      onto a plain-net10.0 test assembly). The classes inside these
       files are the unit under test; compiling them here in
       isolation keeps the tests cross-platform.
 
@@ -45,7 +45,7 @@
       test build. The wildcards below are restricted to the
       `Services/` folder, and `Theme.cs` is excluded because it
       imports `System.Windows` (WPF), which is not available on
-      the net8.0 (non-Windows) target.
+      the net10.0 (non-Windows) target.
     -->
     <Compile Include="../../src/KiteGlance/Services/*.cs" Link="Services/%(Filename)%(Extension)" Exclude="../../src/KiteGlance/Services/Theme.cs;../../src/KiteGlance/Services/LightBackdrop.cs" />
     <Compile Include="../../src/KiteGlance/State/*.cs" Link="State/%(Filename)%(Extension)" />
@@ -64,7 +64,7 @@
       `SpringMath` is the pure-math half of the WPF-coupled
       `SpringEase` class. The latter derives from
       `System.Windows.Media.Animation.EasingFunctionBase` and so
-      cannot be linked into the net8.0 (non-Windows) test
+      cannot be linked into the net10.0 (non-Windows) test
       assembly; the math lives in `SpringMath.Ease`, which is
       the only file we link.
     -->

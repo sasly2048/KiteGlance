@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  Built with <strong>WPF</strong> on <strong>.NET 8</strong>, self-contained (no runtime to install), dependency-light, and optimized for <strong>Windows 11</strong>, <strong>ARM64 (Snapdragon X Elite)</strong>, and <strong>x64</strong>.
+  Built with <strong>WPF</strong> on <strong>.NET 10</strong>, self-contained (no runtime to install), dependency-light, and optimized for <strong>Windows 11</strong>, <strong>ARM64 (Snapdragon X Elite)</strong>, and <strong>x64</strong>.
 </p>
 
 <div align="center">
@@ -72,7 +72,7 @@ It was built to feel like a first-party part of Windows rather than a browser ta
 
 | Layer                | Choice                                                                                                                                        |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| UI framework         | WPF (`net8.0-windows`)                                                                                                                        |
+| UI framework         | WPF (`net10.0-windows`)                                                                                                                        |
 | Language             | C# 12                                                                                                                                         |
 | Rendering / material | DWM interop (`DwmSetWindowAttribute`), pre-rendered mesh-gradient PNG backdrop                                                                |
 | Tray + desktop glue  | Win32 / WinForms `NotifyIcon`; bottom-most z-order via a `WM_WINDOWPOSCHANGING` hook (legacy WorkerW reparenting available behind an env var) |
@@ -80,7 +80,7 @@ It was built to feel like a first-party part of Windows rather than a browser ta
 | Market data          | Kite Connect v3 REST API, AMFI NAVAll.txt                                                                                                     |
 | Auth                 | Kite Connect OAuth via loopback `TcpListener`                                                                                                 |
 | Packaging            | `dotnet publish` single-file self-contained; Inno Setup installer                                                                             |
-| Testing              | xUnit (pure `net8.0`, no WPF dependency)                                                                                                      |
+| Testing              | xUnit (pure `net10.0`, no WPF dependency)                                                                                                      |
 | Logging              | Minimal built-in rotating file logger (no external framework)                                                                                 |
 | CI                   | GitHub Actions (ARM64 + x64 matrix)                                                                                                           |
 
@@ -125,7 +125,7 @@ See [Building from Source](#building-from-source).
 
 **Prerequisites:**
 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) on Windows (to build and run the app)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) on Windows (to build and run the app)
 - [Python 3](https://www.python.org/downloads/) (only if you intend to run the pre-flight validator before contributing — see [CONTRIBUTING](CONTRIBUTING.md))
 
 ```powershell
@@ -166,7 +166,7 @@ And run the unit tests, which cover the P&L arithmetic:
 dotnet test tests/KiteGlance.Tests
 ```
 
-The test project is plain `net8.0` (no WPF), so it also runs on Linux/macOS and in CI.
+The test project is plain `net10.0` (no WPF), so it also runs on Linux/macOS and in CI.
 
 ## Configuration
 
@@ -246,7 +246,7 @@ Switching backgrounds crossfades rather than cutting.
 
 ```
 src/KiteGlance/
-├── KiteGlance.csproj           Project file: net8.0-windows, WPF + WinForms
+├── KiteGlance.csproj           Project file: net10.0-windows, WPF + WinForms
 ├── App.xaml(.cs)              Design system, styles, resources; single-instance
 │                              guard and global crash logging
 ├── MainWindow.xaml(.cs)       The widget: layout, motion, backdrop, state orchestration
@@ -287,7 +287,7 @@ src/KiteGlance/
 │                              accounts / refresh interval (JSON)
 └── ViewModels/PortfolioViewModel.cs
 
-tests/KiteGlance.Tests/         142 tests, plain net8.0, no WPF
+tests/KiteGlance.Tests/         142 tests, plain net10.0, no WPF
 ├── KiteGlance.Tests.csproj    xUnit project; links the files under test
 ├── PnlMathTests.cs            P&L regression tests vs. real Coin figures
 ├── BackdropServiceTests.cs    Time-of-day / rotation boundary tests
@@ -434,7 +434,7 @@ your CPU. Re-run the build:
 
 ### 32-bit Windows is unsupported
 
-.NET 8 itself runs on x86, but this project is `net8.0-windows` with
+.NET 10 itself runs on x86, but this project is `net10.0-windows` with
 WPF + WinForms, and there is no WPF runtime for x86 on Windows 11.
 There is no build target for `win-x86` and adding one is not planned.
 

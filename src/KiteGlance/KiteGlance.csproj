@@ -3,7 +3,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
 
@@ -51,15 +51,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!--
-      Pinned to 8.0.0 to match the test assembly, which uses 8.0.0
-      for the same reason. Mismatched versions between the
-      production binary and the test assembly were a maintenance
-      trap before 1.5.0: the production binary's DPAPI bindings
-      disagreed with the test assembly's in subtle ways on Linux
-      runners. Bumping either side now bumps the other.
-    -->
-    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+    <!-- Newer .NET adds a WPF ThemeMode and brings back the WinForms
+         ContextMenu/MenuItem names. Say which ones this app means. -->
+    <Using Include="System.Windows.Controls.ContextMenu" Alias="ContextMenu" />
+    <Using Include="System.Windows.Controls.MenuItem" Alias="MenuItem" />
+    <Using Include="KiteGlance.State.ThemeMode" Alias="ThemeMode" />
   </ItemGroup>
 
   <ItemGroup>

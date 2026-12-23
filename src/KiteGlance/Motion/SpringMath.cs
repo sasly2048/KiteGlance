@@ -5,7 +5,7 @@ namespace KiteGlance.Motion;
 /// <summary>
 /// Pure damped-harmonic-oscillator math, extracted from the
 /// WPF-coupled <c>SpringEase</c> class so the test target can
-/// exercise it without pulling WPF into the net8.0 build.
+/// exercise it without pulling WPF into the net10.0 build.
 ///
 /// The two implementations are kept in lockstep: a change to
 /// the math here must be mirrored in <c>SpringEase.EaseInCore</c>,

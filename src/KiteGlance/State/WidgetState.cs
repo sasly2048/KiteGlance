@@ -72,7 +72,7 @@ public sealed class WidgetState
     /// for rather than whichever one we happened to build first.
     ///
     /// The enum is declared here, not beside the Theme service: this file is
-    /// compiled into the plain-net8.0 test assembly, and anything reaching into
+    /// compiled into the plain-net10.0 test assembly, and anything reaching into
     /// System.Windows from here would drag WPF onto it.
     /// </summary>
     public ThemeMode Theme { get; set; } = ThemeMode.System;
@@ -277,7 +277,7 @@ public sealed class WidgetState
 
     /// <summary>
     /// Mirrors CredentialVault's own sanitizer. Duplicated rather than shared
-    /// because this file is compiled into the plain-net8.0 test assembly and
+    /// because this file is compiled into the plain-net10.0 test assembly and
     /// must not depend on the service layer.
     /// </summary>
     private static string Sanitize(string accountId)
