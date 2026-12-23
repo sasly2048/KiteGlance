@@ -341,7 +341,7 @@ public partial class MainWindow : Window
         object sender, Microsoft.Win32.UserPreferenceChangedEventArgs e)
     {
         if (e.Category != Microsoft.Win32.UserPreferenceCategory.General) return;
-        if (_state.Theme != ThemeMode.System) return;
+        if (_state.Theme != State.ThemeMode.System) return;
 
         Dispatcher.Invoke(() =>
         {
@@ -351,7 +351,7 @@ public partial class MainWindow : Window
             // rebuild the palette and reload a backdrop image.
             if (Services.Theme.IsLight == Services.Theme.WindowsPrefersLight()) return;
 
-            Services.Theme.Apply(ThemeMode.System);
+            Services.Theme.Apply(State.ThemeMode.System);
             _backdropCurrent = null;
             ApplyBackdrop(instant: true);
 

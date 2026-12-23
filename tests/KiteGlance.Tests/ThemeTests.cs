@@ -8,7 +8,7 @@ namespace KiteGlance.Tests;
 
 /// <summary>
 /// The theme dictionaries are read as text rather than loaded as WPF resources:
-/// this assembly is plain net8.0 and cannot reference PresentationFramework.
+/// this assembly is plain net10.0 and cannot reference PresentationFramework.
 /// That is enough to protect the invariant that actually bites.
 /// </summary>
 public class ThemeTests

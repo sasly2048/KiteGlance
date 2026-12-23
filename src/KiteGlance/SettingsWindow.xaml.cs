@@ -20,7 +20,7 @@ public partial class SettingsWindow : Window
     /// returns true, the same way the interval is.</summary>
     public ThemeMode Theme { get; private set; }
 
-    public SettingsWindow() : this(5, ThemeMode.System) { }
+    public SettingsWindow() : this(5, State.ThemeMode.System) { }
 
     public SettingsWindow(int refreshIntervalMinutes, ThemeMode theme)
     {

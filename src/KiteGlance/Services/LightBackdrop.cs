@@ -19,7 +19,7 @@ namespace KiteGlance.Services;
 /// for a dark surface; under the light theme they used to be shown as-is, so a
 /// dark image sat under dark text. Rather than ship a second set of PNGs (a
 /// raster pipeline the app deliberately avoids), the light variants are drawn
-/// here as computed <see cref="Brush"/>es — two soft radial glows over a pale
+/// here as computed <see cref="Brush"/>es -- two soft radial glows over a pale
 /// base, one brush per phase, in the same day order as
 /// <see cref="BackdropService.Set"/>. Every brush is frozen so it costs nothing
 /// to reuse and is safe to hand to the render thread.
@@ -61,14 +61,14 @@ public static class LightBackdrop
 
     private static Brush Build(Phase p)
     {
-        // A pale flat base…
+        // A pale flat base...
         var baseRect = new GeometryDrawing
         {
             Brush = new SolidColorBrush(p.Base),
             Geometry = new RectangleGeometry(new Rect(0, 0, 1, 1)),
         };
 
-        // …with two soft radial glows offset to opposite corners so the light
+        // ...with two soft radial glows offset to opposite corners so the light
         // reads as a gradient mesh rather than a single spotlight.
         var glowTop = new GeometryDrawing
         {

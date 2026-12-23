@@ -37,6 +37,7 @@ logs/
 
 # Editors
 .vscode/
+.vs/
 .idea/
 *.swp
 *.swo
